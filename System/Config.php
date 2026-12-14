@@ -34,7 +34,7 @@ class Config
     public const WEBHOOK_ASYNC_PROCESSING = "builder_io/webhook/async_enable";
     public const WEBHOOK_SECRET_KEY = "builder_io/webhook/secret_key";
     public const SITEMAP_ENABLE = "builder_io/sitemap/enable";
-    public const SITEMAP_CHANGEFREQUENCY = "builder_io/sitemap/changefrequency";
+    public const SITEMAP_CHANGEFREQUENCY = "builder_io/sitemap/changefreq";
     public const SITEMAP_PRIORITY = "builder_io/sitemap/priority";
     public const ENABLE_CMS_HOMEPAGE = "builder_io/general_settings/enable_cms_home_page";
     public const CMS_HOMEPAGE = "builder_io/general_settings/cms_home_page";
