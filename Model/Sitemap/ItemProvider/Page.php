@@ -46,8 +46,17 @@ class Page implements ItemProviderInterface
         if ($this->config->isSitemapEnabled($storeId)) {
             $collection = $this->contentPageCollectionFactory->create();
 
+            // The homepage page is already listed at the store root URL.
+            $homepageId = $this->config->isCmsHomepageEnabled($storeId)
+                ? (int) $this->config->getCmsHomepage($storeId)
+                : null;
+
             foreach ($collection as $page) {
-                $items[] = $this->itemFactory->create([
+                if ($page->getId() === $homepageId) {
+                    continue;
+                }
+
+                $items[] =$this->itemFactory->create([
                     'url' => $page->getUrl(),
                     'updatedAt' => $page->getUpdatedAt(),
                     'priority' => $this->config->getSitemapPriority($storeId),
